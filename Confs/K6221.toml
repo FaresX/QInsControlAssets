@@ -1,71 +1,76 @@
-[sensedata]
-cmdheader = ":SENSE:DATA?"
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "读数据"
-U = ""
-timeoutr = 3.0
-numread = 2
-separator = ","
-optvalues = []
-type = "read"
-
 [deltaarm]
-cmdheader = ":DELta:ARM"
-optkeys = ["To Be Armed", "Armed", "Not Armed"]
-help = ""
-timeoutw = 3
 alias = "δ装备"
+cmdheader = ":DELta:ARM"
+datatype = "Float64"
 U = ""
+type = "set"
 timeoutr = 3.0
-numread = 1
-separator = ""
 optvalues = [" ", "1", "0"]
-type = "set"
-
-[output]
-cmdheader = ":OUTPut1:STATe"
-optkeys = ["ON", "OFF"]
-help = ""
-timeoutw = 3
-alias = "输出"
-U = ""
-timeoutr = 3.0
+optkeys = ["To Be Armed", "Armed", "Not Armed"]
 numread = 1
-separator = ""
-optvalues = ["1", "0"]
-type = "set"
-
-[deltahigh]
-cmdheader = ":DELta:HIGH"
-optkeys = []
 help = ""
-timeoutw = 3
-alias = "δ高电平"
-U = "A"
-timeoutr = 3.0
-numread = 1
+timeoutw = 3.0
 separator = ""
-optvalues = []
-type = "set"
-
-[deltalow]
-cmdheader = ":DELta:LOW"
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "δ低电平"
-U = "A"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
 
 [conf]
 idn = "MODEL 6221"
 output_labels = []
+cmdtype = "scpi"
 icon = ""
 input_labels = []
-cmdtype = "scpi"
+
+[sensedata]
+alias = "读数据"
+cmdheader = ":SENSE:DATA?"
+datatype = "Float64"
+U = ""
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 2
+help = ""
+timeoutw = 3.0
+separator = ","
+
+[deltalow]
+alias = "δ低电平"
+cmdheader = ":DELta:LOW"
+datatype = "Float64"
+U = "A"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[deltahigh]
+alias = "δ高电平"
+cmdheader = ":DELta:HIGH"
+datatype = "Float64"
+U = "A"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[output]
+alias = "输出"
+cmdheader = ":OUTPut1:STATe"
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["1", "0"]
+optkeys = ["ON", "OFF"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""

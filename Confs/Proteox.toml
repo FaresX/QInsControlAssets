@@ -1,45 +1,48 @@
-[drimixs]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "混合室温度"
-U = "K"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[drimixclheater]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "混合室加热器"
-U = ""
-timeoutr = 3.0
-numread = 2
-separator = ","
-optvalues = []
-type = "set"
-
 [conf]
 idn = "Proteox"
 output_labels = []
+cmdtype = ""
 icon = ""
 input_labels = []
-cmdtype = ""
+
+[drimixclheater]
+alias = "混合室加热器"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 2
+help = ""
+timeoutw = 3.0
+separator = ","
+
+[drimixs]
+alias = "混合室温度"
+cmdheader = ""
+datatype = "Float64"
+U = "K"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [claimcontrol]
-cmdheader = ""
-optkeys = ["claim control", "relinquich control"]
-help = ""
-timeoutw = 3
 alias = "控制声明"
+cmdheader = ""
+datatype = "Float64"
 U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["1", "0"]
 type = "set"
+timeoutr = 3.0
+optvalues = ["1", "0"]
+optkeys = ["claim control", "relinquich control"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""

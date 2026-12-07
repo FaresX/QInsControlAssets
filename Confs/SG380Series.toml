@@ -1,97 +1,104 @@
-[apllf]
-cmdheader = "AMPL"
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "低频功率"
+[aplrf]
+alias = "射频功率"
+cmdheader = "AMPR"
+datatype = "Float64"
 U = "dBm"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "sweep"
-
-[enablehf]
-cmdheader = "ENBH"
-optkeys = ["Disabled", "Enabled"]
-help = ""
-timeoutw = 3
-alias = "启用高频"
-U = ""
 timeoutr = 3.0
+optvalues = []
+optkeys = []
 numread = 1
+help = ""
+timeoutw = 3.0
 separator = ""
-optvalues = ["0", "1"]
-type = "set"
+
+[apllf]
+alias = "低频功率"
+cmdheader = "AMPL"
+datatype = "Float64"
+U = "dBm"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [enablelf]
-cmdheader = "ENBL"
-optkeys = ["Disabled", "Enabled"]
-help = ""
-timeoutw = 3
 alias = "启用低频"
+cmdheader = "ENBL"
+datatype = "Float64"
 U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["0", "1"]
 type = "set"
-
-[aplrf]
-cmdheader = "AMPR"
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "射频功率"
-U = "dBm"
 timeoutr = 3.0
+optvalues = ["0", "1"]
+optkeys = ["Disabled", "Enabled"]
 numread = 1
+help = ""
+timeoutw = 3.0
 separator = ""
-optvalues = []
-type = "sweep"
 
 [enablerf]
-cmdheader = "ENBR"
-optkeys = ["Disabled", "Enabled"]
-help = ""
-timeoutw = 3
 alias = "启用射频"
+cmdheader = "ENBR"
+datatype = "Float64"
 U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["0", "1"]
 type = "set"
-
-[frequency]
-cmdheader = "FREQ"
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "频率"
-U = "Hz"
 timeoutr = 3.0
+optvalues = ["0", "1"]
+optkeys = ["Disabled", "Enabled"]
 numread = 1
+help = ""
+timeoutw = 3.0
 separator = ""
-optvalues = []
-type = "sweep"
 
 [conf]
 idn = "SG384"
 output_labels = []
+cmdtype = "scpi"
 icon = ""
 input_labels = []
-cmdtype = "scpi"
+
+[frequency]
+alias = "频率"
+cmdheader = "FREQ"
+datatype = "Float64"
+U = "Hz"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[enablehf]
+alias = "启用高频"
+cmdheader = "ENBH"
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["0", "1"]
+optkeys = ["Disabled", "Enabled"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [aplhf]
-cmdheader = "AMPH"
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "高频功率"
+cmdheader = "AMPH"
+datatype = "Float64"
 U = "dBm"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""

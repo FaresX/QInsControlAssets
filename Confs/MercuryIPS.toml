@@ -1,370 +1,398 @@
-[sigactny]
+[heliumlevelrmode]
+alias = "He4液面读取模式"
 cmdheader = ""
-optkeys = ["HOLD", "RTOS", "RTOZ", "CLMP"]
-help = "HOLD:RTOS:RTOZ:CLMP      Ramp status (Hold, to set, to zero, clamp)"
-timeoutw = 3
-alias = "Y状态"
+datatype = "Float64"
 U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["HOLD", "RTOS", "RTOZ", "CLMP"]
 type = "set"
-
-[magnetT]
-cmdheader = ""
-optkeys = []
-help = "magnet temperature"
-timeoutw = 3
-alias = "磁体温度"
-U = "K"
 timeoutr = 3.0
+optvalues = ["OFF", "ON"]
+optkeys = ["Fast", "Slow"]
 numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[nitrogenlevel]
-cmdheader = ""
-optkeys = []
 help = ""
-timeoutw = 3
-alias = "N2液面"
-U = ""
-timeoutr = 3.0
-numread = 1
+timeoutw = 3.0
 separator = ""
-optvalues = []
-type = "read"
-
-[heliumlevel]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "He4液面"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[sigvoltz]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "Z电压"
-U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[sigfldy]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "Y当前场"
-U = "T"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[sigrfstz]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "Z扫描速率"
-U = "T/min"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[sigfsetx]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "X目标场"
-U = "T"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
 
 [sigfldx]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "X当前场"
+cmdheader = ""
+datatype = "Float64"
 U = "T"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "read"
-
-[heliumlevelrmode]
-cmdheader = ""
-optkeys = ["Fast", "Slow"]
-help = ""
-timeoutw = 3
-alias = "He4液面读取模式"
-U = ""
 timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["OFF", "ON"]
-type = "set"
-
-[sigrfsty]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "Y扫描速率"
-U = "T/min"
-timeoutr = 3.0
-numread = 1
-separator = ""
 optvalues = []
-type = "set"
-
-[drivez]
-cmdheader = ""
 optkeys = []
-help = ""
-timeoutw = 3
-alias = "驱动Z"
-U = "T"
-timeoutr = 3.0
 numread = 1
+help = ""
+timeoutw = 3.0
 separator = ""
-optvalues = []
-type = "set"
 
 [sigcurrz]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "Z电流"
+cmdheader = ""
+datatype = "Float64"
 U = "A"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "read"
-
-[drivex]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "驱动X"
-U = "T"
 timeoutr = 3.0
-numread = 1
-separator = ""
 optvalues = []
-type = "set"
-
-[sigactnx]
-cmdheader = ""
-optkeys = ["HOLD", "RTOS", "RTOZ", "CLMP"]
-help = "HOLD:RTOS:RTOZ:CLMP      Ramp status (Hold, to set, to zero, clamp)"
-timeoutw = 3
-alias = "X状态"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["HOLD", "RTOS", "RTOZ", "CLMP"]
-type = "set"
-
-[sigpfldy]
-cmdheader = ""
 optkeys = []
-help = ""
-timeoutw = 3
-alias = "Y当前恒定场"
-U = "T"
-timeoutr = 3.0
 numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[zheatertime]
-cmdheader = ""
-optkeys = []
 help = ""
-timeoutw = 3
-alias = "Z加热器时间"
-U = "s"
-timeoutr = 3.0
-numread = 1
+timeoutw = 3.0
 separator = ""
-optvalues = []
-type = "set"
-
-[sigfsetz]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "Z目标场"
-U = "T"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[sigrfstx]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "X扫描速率"
-U = "T/min"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
 
 [sigpfldz]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "Z当前恒定场"
+cmdheader = ""
+datatype = "Float64"
 U = "T"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [sigpcurz]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "Z稳恒电流"
-U = "A"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[sigpfldx]
 cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "X当前恒定场"
-U = "T"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
+datatype = "Float64"
+U = "A"
 type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sigfsetx]
+alias = "X目标场"
+cmdheader = ""
+datatype = "Float64"
+U = "T"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[zheatertime]
+alias = "Z加热器时间"
+cmdheader = ""
+datatype = "Float64"
+U = "s"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [sigfldz]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "Z当前场"
-U = "T"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[sigactnz]
 cmdheader = ""
-optkeys = ["HOLD", "RTOS", "RTOZ", "CLMP"]
-help = "HOLD:RTOS:RTOZ:CLMP      Ramp status (Hold, to set, to zero, clamp)"
-timeoutw = 3
-alias = "Z状态"
-U = ""
+datatype = "Float64"
+U = "T"
+type = "read"
 timeoutr = 3.0
+optvalues = []
+optkeys = []
 numread = 1
+help = ""
+timeoutw = 3.0
 separator = ""
-optvalues = ["HOLD", "RTOS", "RTOZ", "CLMP"]
+
+[sigrfstz]
+alias = "Z扫描速率"
+cmdheader = ""
+datatype = "Float64"
+U = "T/min"
 type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sigfsetz]
+alias = "Z目标场"
+cmdheader = ""
+datatype = "Float64"
+U = "T"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[drivez]
+alias = "驱动Z"
+cmdheader = ""
+datatype = "Float64"
+U = "T"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sigpfldy]
+alias = "Y当前恒定场"
+cmdheader = ""
+datatype = "Float64"
+U = "T"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[nitrogenlevel]
+alias = "N2液面"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sigvoltz]
+alias = "Z电压"
+cmdheader = ""
+datatype = "Float64"
+U = "V"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[zheatertimespent]
+alias = "Z加热器触发时间"
+cmdheader = ""
+datatype = "Float64"
+U = "s"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sigactny]
+alias = "Y状态"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["HOLD", "RTOS", "RTOZ", "CLMP"]
+optkeys = ["HOLD", "RTOS", "RTOZ", "CLMP"]
+numread = 1
+help = "HOLD:RTOS:RTOZ:CLMP      Ramp status (Hold, to set, to zero, clamp)"
+timeoutw = 3.0
+separator = ""
 
 [drivey]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "驱动Y"
-U = "T"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[zheater]
 cmdheader = ""
-optkeys = ["ON", "OFF"]
-help = ""
-timeoutw = 6
-alias = "Z加热器"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["ON", "OFF"]
+datatype = "Float64"
+U = "T"
 type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [conf]
 idn = "MERCURY IPS"
 output_labels = ["X -", "Y -", "Z -"]
+cmdtype = "scpi"
 icon = ""
 input_labels = ["X +", "Y +", "Z +"]
-cmdtype = "scpi"
+
+[heliumlevel]
+alias = "He4液面"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[magnetT]
+alias = "磁体温度"
+cmdheader = ""
+datatype = "Float64"
+U = "K"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = "magnet temperature"
+timeoutw = 3.0
+separator = ""
+
+[sigrfstx]
+alias = "X扫描速率"
+cmdheader = ""
+datatype = "Float64"
+U = "T/min"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sigpfldx]
+alias = "X当前恒定场"
+cmdheader = ""
+datatype = "Float64"
+U = "T"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sigactnz]
+alias = "Z状态"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["HOLD", "RTOS", "RTOZ", "CLMP"]
+optkeys = ["HOLD", "RTOS", "RTOZ", "CLMP"]
+numread = 1
+help = "HOLD:RTOS:RTOZ:CLMP      Ramp status (Hold, to set, to zero, clamp)"
+timeoutw = 3.0
+separator = ""
+
+[sigfldy]
+alias = "Y当前场"
+cmdheader = ""
+datatype = "Float64"
+U = "T"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [sigfsety]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "Y目标场"
-U = "T"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[zheatertimespent]
 cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "Z加热器触发时间"
-U = "s"
+datatype = "Float64"
+U = "T"
+type = "set"
 timeoutr = 3.0
-numread = 1
-separator = ""
 optvalues = []
-type = "read"
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sigactnx]
+alias = "X状态"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["HOLD", "RTOS", "RTOZ", "CLMP"]
+optkeys = ["HOLD", "RTOS", "RTOZ", "CLMP"]
+numread = 1
+help = "HOLD:RTOS:RTOZ:CLMP      Ramp status (Hold, to set, to zero, clamp)"
+timeoutw = 3.0
+separator = ""
+
+[zheater]
+alias = "Z加热器"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["ON", "OFF"]
+optkeys = ["ON", "OFF"]
+numread = 1
+help = ""
+timeoutw = 6.0
+separator = ""
+
+[drivex]
+alias = "驱动X"
+cmdheader = ""
+datatype = "Float64"
+U = "T"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sigrfsty]
+alias = "Y扫描速率"
+cmdheader = ""
+datatype = "Float64"
+U = "T/min"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""

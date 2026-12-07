@@ -1,149 +1,160 @@
-[sigrfstz]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "Z扫描速率"
-U = "T/min"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[drivez]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "驱动Z"
-U = "T"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[remote]
-cmdheader = ""
-optkeys = ["Local Locked", "Remote Locked", "Local Unlocked", "Remote Unlocked"]
-help = ""
-timeoutw = 3
-alias = "远程"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["0", "1", "2", "3"]
-type = "set"
-
-[zheatertime]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "Z加热器时间"
-U = "s"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[sigfsetz]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "Z目标场"
-U = "T"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
 [sigpfldz]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "Z当前恒定场"
+cmdheader = ""
+datatype = "Float64"
 U = "T"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [sigpcurz]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "Z稳恒电流"
+cmdheader = ""
+datatype = "Float64"
 U = "A"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[zheatertime]
+alias = "Z加热器时间"
+cmdheader = ""
+datatype = "Float64"
+U = "s"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [sigfldz]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "Z当前场"
+cmdheader = ""
+datatype = "Float64"
 U = "T"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "read"
-
-[sigactnz]
-cmdheader = ""
-optkeys = ["HOLD", "RTOS", "RTOZ", "CLMP"]
-help = "HOLD:RTOS:RTOZ:CLMP      Ramp status (Hold, to set, to zero, clamp)"
-timeoutw = 3
-alias = "Z状态"
-U = ""
 timeoutr = 3.0
+optvalues = []
+optkeys = []
 numread = 1
-separator = ""
-optvalues = ["0", "1", "2", "4"]
-type = "set"
-
-[zheater]
-cmdheader = ""
-optkeys = ["OFF", "ON"]
 help = ""
-timeoutw = 8
-alias = "Z加热器"
-U = ""
-timeoutr = 3.0
-numread = 1
+timeoutw = 3.0
 separator = ""
-optvalues = ["0", "1"]
+
+[sigrfstz]
+alias = "Z扫描速率"
+cmdheader = ""
+datatype = "Float64"
+U = "T/min"
 type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sigfsetz]
+alias = "Z目标场"
+cmdheader = ""
+datatype = "Float64"
+U = "T"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[drivez]
+alias = "驱动Z"
+cmdheader = ""
+datatype = "Float64"
+U = "T"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[zheatertimespent]
+alias = "Z加热器触发时间"
+cmdheader = ""
+datatype = "Float64"
+U = "s"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [conf]
 idn = "IPS120"
 output_labels = []
+cmdtype = ""
 icon = ""
 input_labels = []
-cmdtype = ""
 
-[zheatertimespent]
+[remote]
+alias = "远程"
 cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "Z加热器触发时间"
-U = "s"
+datatype = "Float64"
+U = ""
+type = "set"
 timeoutr = 3.0
+optvalues = ["0", "1", "2", "3"]
+optkeys = ["Local Locked", "Remote Locked", "Local Unlocked", "Remote Unlocked"]
 numread = 1
+help = ""
+timeoutw = 3.0
 separator = ""
-optvalues = []
-type = "read"
+
+[sigactnz]
+alias = "Z状态"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["0", "1", "2", "4"]
+optkeys = ["HOLD", "RTOS", "RTOZ", "CLMP"]
+numread = 1
+help = "HOLD:RTOS:RTOZ:CLMP      Ramp status (Hold, to set, to zero, clamp)"
+timeoutw = 3.0
+separator = ""
+
+[zheater]
+alias = "Z加热器"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["0", "1"]
+optkeys = ["OFF", "ON"]
+numread = 1
+help = ""
+timeoutw = 8.0
+separator = ""

@@ -1,84 +1,90 @@
-[sourcevunit]
-cmdheader = "SOURce:VOLTage:UNIT"
-optkeys = ["Vpp", "Vrms", "dBm"]
-help = ""
-timeoutw = 3
-alias = "电压模式"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["VPP", "VRMS", "DBM"]
-type = "sweep"
-
-[sourcepulsedcyle]
-cmdheader = "SOURce:PULSe:DCYCle"
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "占空比"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[sourcefreq]
-cmdheader = "SOURce:FREQuency"
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "频率"
-U = "Hz"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "sweep"
-
 [sourcevoffset]
-cmdheader = "SOURce:VOLTage:OFFSet"
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "电压偏移"
+cmdheader = "SOURce:VOLTage:OFFSet"
+datatype = "Float64"
 U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "sweep"
-
-[sourcefunc]
-cmdheader = "SOURce:FUNCtion:SHAPe"
-optkeys = ["sin", "square", "triangle", "ramp", "noise"]
-help = ""
-timeoutw = 3
-alias = "波形"
-U = ""
 timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["SIN", "SQU", "TRI", "RAMP", "NOIS"]
-type = "set"
-
-[sourcev]
-cmdheader = "SOURce:VOLTage"
+optvalues = []
 optkeys = []
-help = ""
-timeoutw = 3
-alias = "电压"
-U = "V"
-timeoutr = 3.0
 numread = 1
+help = ""
+timeoutw = 3.0
 separator = ""
-optvalues = []
-type = "sweep"
 
 [conf]
 idn = "33120A"
 output_labels = []
+cmdtype = "scpi"
 icon = ""
 input_labels = []
-cmdtype = "scpi"
+
+[sourcepulsedcyle]
+alias = "占空比"
+cmdheader = "SOURce:PULSe:DCYCle"
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sourcevunit]
+alias = "电压模式"
+cmdheader = "SOURce:VOLTage:UNIT"
+datatype = "Float64"
+U = ""
+type = "sweep"
+timeoutr = 3.0
+optvalues = ["VPP", "VRMS", "DBM"]
+optkeys = ["Vpp", "Vrms", "dBm"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sourcefreq]
+alias = "频率"
+cmdheader = "SOURce:FREQuency"
+datatype = "Float64"
+U = "Hz"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sourcev]
+alias = "电压"
+cmdheader = "SOURce:VOLTage"
+datatype = "Float64"
+U = "V"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sourcefunc]
+alias = "波形"
+cmdheader = "SOURce:FUNCtion:SHAPe"
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["SIN", "SQU", "TRI", "RAMP", "NOIS"]
+optkeys = ["sin", "square", "triangle", "ramp", "noise"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""

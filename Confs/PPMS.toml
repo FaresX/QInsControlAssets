@@ -1,279 +1,300 @@
-[fieldread]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "磁场读取"
-U = "Oe"
-timeoutr = 3.0
-numread = 4
-separator = ""
-optvalues = []
-type = "read"
-
-[positionmode]
-cmdheader = ""
-optkeys = ["Move", "Cal Limit", "Cal Present"]
-help = ""
-timeoutw = 3
-alias = "转角模式"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["0", "1", "2"]
-type = "set"
-
-[fieldrate]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "磁场速率"
-U = "Oe/s"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[positionpos]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "角度设置"
-U = "°"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
 [temperaturerate]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "温度速率"
+cmdheader = ""
+datatype = "Float64"
 U = "K/min"
+type = "set"
 timeoutr = 3.0
+optvalues = []
+optkeys = []
 numread = 1
+help = ""
+timeoutw = 3.0
 separator = ""
-optvalues = []
-type = "set"
-
-[positionread]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "角度读取"
-U = "°"
-timeoutr = 3.0
-numread = 4
-separator = ""
-optvalues = []
-type = "read"
-
-[temperature]
-cmdheader = "TEMP"
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "温度"
-U = ""
-timeoutr = 3.0
-numread = 3
-separator = ","
-optvalues = []
-type = "set"
-
-[channel1]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "通道1"
-U = "Ω"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[temperatureAC]
-cmdheader = ""
-optkeys = ["Fast Settle", "No Overshoot"]
-help = ""
-timeoutw = 3
-alias = "温度接近方式"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["0", "1"]
-type = "set"
-
-[field]
-cmdheader = "FIELD"
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "磁场"
-U = ""
-timeoutr = 3.0
-numread = 4
-separator = ","
-optvalues = []
-type = "set"
-
-[position]
-cmdheader = "MOVE"
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "角度"
-U = ""
-timeoutr = 3.0
-numread = 3
-separator = ","
-optvalues = []
-type = "set"
 
 [channel2]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "通道2"
+cmdheader = ""
+datatype = "Float64"
 U = "Ω"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "read"
-
-[fieldfield]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "磁场设置值"
-U = "Oe"
 timeoutr = 3.0
-numread = 1
-separator = ""
 optvalues = []
-type = "set"
-
-[positionSDC]
-cmdheader = ""
 optkeys = []
+numread = 1
 help = ""
-timeoutw = 3
-alias = "转角减速方式"
+timeoutw = 3.0
+separator = ""
+
+[position]
+alias = "角度"
+cmdheader = "MOVE"
+datatype = "Float64"
 U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "set"
-
-[channel3]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "通道3"
-U = "Ω"
 timeoutr = 3.0
-numread = 1
-separator = ""
 optvalues = []
-type = "read"
-
-[tempread]
-cmdheader = ""
 optkeys = []
+numread = 3
 help = ""
-timeoutw = 3
-alias = "温度读取"
-U = "K"
-timeoutr = 3.0
-numread = 4
-separator = ""
-optvalues = []
-type = "read"
+timeoutw = 3.0
+separator = ","
 
 [fieldMM]
-cmdheader = ""
-optkeys = ["Persistent", "Driven"]
-help = ""
-timeoutw = 3
 alias = "磁场模式"
+cmdheader = ""
+datatype = "Float64"
 U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["0", "1"]
 type = "set"
+timeoutr = 3.0
+optvalues = ["0", "1"]
+optkeys = ["Persistent", "Driven"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[channel1]
+alias = "通道1"
+cmdheader = ""
+datatype = "Float64"
+U = "Ω"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[fieldfield]
+alias = "磁场设置值"
+cmdheader = ""
+datatype = "Float64"
+U = "Oe"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [fieldAM]
-cmdheader = ""
-optkeys = ["Linear", "No Overshoot", "Oscillate"]
-help = ""
-timeoutw = 3
 alias = "磁场接近模式"
+cmdheader = ""
+datatype = "Float64"
 U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["0", "1", "2"]
 type = "set"
+timeoutr = 3.0
+optvalues = ["0", "1", "2"]
+optkeys = ["Linear", "No Overshoot", "Oscillate"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [chamber]
-cmdheader = "CHAMBER"
-optkeys = ["Seal Immediately", "Purge and Seal", "Vent and Seal", "Pump Continuously", "Vent Continuously"]
-help = ""
-timeoutw = 3
 alias = "腔体"
+cmdheader = "CHAMBER"
+datatype = "Float64"
 U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["0", "1", "2", "3", "4"]
 type = "set"
+timeoutr = 3.0
+optvalues = ["0", "1", "2", "3", "4"]
+optkeys = ["Seal Immediately", "Purge and Seal", "Vent and Seal", "Pump Continuously", "Vent Continuously"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[fieldread]
+alias = "磁场读取"
+cmdheader = ""
+datatype = "Float64"
+U = "Oe"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 4
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[channel3]
+alias = "通道3"
+cmdheader = ""
+datatype = "Float64"
+U = "Ω"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [channel4]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "通道4"
+cmdheader = ""
+datatype = "Float64"
 U = "Ω"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[positionSDC]
+alias = "转角减速方式"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[temperature]
+alias = "温度"
+cmdheader = "TEMP"
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 3
+help = ""
+timeoutw = 3.0
+separator = ","
+
+[field]
+alias = "磁场"
+cmdheader = "FIELD"
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 4
+help = ""
+timeoutw = 3.0
+separator = ","
 
 [conf]
 idn = "PPMS"
 output_labels = []
+cmdtype = "scpi"
 icon = ""
 input_labels = []
-cmdtype = "scpi"
+
+[positionread]
+alias = "角度读取"
+cmdheader = ""
+datatype = "Float64"
+U = "°"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 4
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[positionpos]
+alias = "角度设置"
+cmdheader = ""
+datatype = "Float64"
+U = "°"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[fieldrate]
+alias = "磁场速率"
+cmdheader = ""
+datatype = "Float64"
+U = "Oe/s"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [temperaturetemp]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "温度设置"
+cmdheader = ""
+datatype = "Float64"
 U = "K"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[temperatureAC]
+alias = "温度接近方式"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["0", "1"]
+optkeys = ["Fast Settle", "No Overshoot"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[positionmode]
+alias = "转角模式"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["0", "1", "2"]
+optkeys = ["Move", "Cal Limit", "Cal Present"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[tempread]
+alias = "温度读取"
+cmdheader = ""
+datatype = "Float64"
+U = "K"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 4
+help = ""
+timeoutw = 3.0
+separator = ""

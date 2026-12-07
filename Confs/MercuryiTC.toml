@@ -1,123 +1,132 @@
-[setflowctl]
+[temperature]
+alias = "温度"
 cmdheader = ""
-optkeys = ["Manual", "Auto"]
-help = ""
-timeoutw = 3
-alias = "流量控制"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["OFF", "ON"]
-type = "set"
-
-[enablepid]
-cmdheader = ""
-optkeys = ["Manual", "Auto"]
-help = ""
-timeoutw = 3
-alias = "PID开关"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["OFF", "ON"]
-type = "set"
-
-[angleread]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "读角度"
-U = "°"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
+datatype = "Float64"
+U = "K"
 type = "read"
-
-[setheater]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "设置加热器"
-U = ""
 timeoutr = 3.0
-numread = 1
-separator = ""
 optvalues = []
-type = "set"
-
-[setsweepmode]
-cmdheader = ""
 optkeys = []
-help = ""
-timeoutw = 3
-alias = "设置扫温模式"
-U = ""
-timeoutr = 3.0
 numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[angleset]
-cmdheader = ""
-optkeys = []
 help = ""
-timeoutw = 3
-alias = "角度设置"
-U = "°"
-timeoutr = 3.0
-numread = 1
+timeoutw = 3.0
 separator = ""
-optvalues = []
-type = "set"
 
 [settemp]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "设置温度"
+cmdheader = ""
+datatype = "Float64"
 U = "K"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [conf]
 idn = "MERCURY ITC"
 output_labels = []
+cmdtype = "scpi"
 icon = ""
 input_labels = []
-cmdtype = "scpi"
 
-[temperature]
+[enablepid]
+alias = "PID开关"
 cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "温度"
-U = "K"
+datatype = "Float64"
+U = ""
+type = "set"
 timeoutr = 3.0
+optvalues = ["OFF", "ON"]
+optkeys = ["Manual", "Auto"]
 numread = 1
+help = ""
+timeoutw = 3.0
 separator = ""
+
+[setflowctl]
+alias = "流量控制"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["OFF", "ON"]
+optkeys = ["Manual", "Auto"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[setheater]
+alias = "设置加热器"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
 optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[angleset]
+alias = "角度设置"
+cmdheader = ""
+datatype = "Float64"
+U = "°"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[angleread]
+alias = "读角度"
+cmdheader = ""
+datatype = "Float64"
+U = "°"
 type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[setsweepmode]
+alias = "设置扫温模式"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [setflow]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "设置流量"
+cmdheader = ""
+datatype = "Float64"
 U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""

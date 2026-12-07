@@ -1,396 +1,426 @@
-[cdstep2starttime]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "冷凝阶段2开始时间"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[sensor1temp]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "道道1温度"
-U = "K"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[cdNVnormal]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "冷凝针阀1"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[cdstep1starttime]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "冷凝阶段1开始时间"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[cdtsample]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "冷凝样品腔温度"
-U = "K"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[heaterchannel]
-cmdheader = ""
-optkeys = ["1", "2", "3"]
-help = ""
-timeoutw = 3
-alias = "加热器通道"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["1", "2", "3"]
-type = "set"
-
-[cdstep4starttime]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "冷凝阶段4开始时间"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
 [cdpidP]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "冷凝PID-P"
+cmdheader = ""
+datatype = "Float64"
 U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "set"
-
-[cdtsorb]
-cmdheader = ""
+timeoutr = 3.0
+optvalues = []
 optkeys = []
-help = ""
-timeoutw = 3
-alias = "冷凝Sorb温度"
-U = "K"
-timeoutr = 3.0
 numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[setgasflowctl]
-cmdheader = ""
-optkeys = ["Manual", "Auto"]
 help = ""
-timeoutw = 3
-alias = "流量控制"
-U = ""
-timeoutr = 3.0
-numread = 1
+timeoutw = 3.0
 separator = ""
-optvalues = ["0", "1"]
-type = "set"
-
-[cddelay2]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "冷凝阶段2延时"
-U = "s"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[gasflow]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "针阀流量"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[heaterpct]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "加热器百分比"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
 
 [cdstep]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "冷凝阶段"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[cdNVcooldown]
 cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "冷凝针阀3"
+datatype = "Float64"
 U = ""
+type = "read"
 timeoutr = 3.0
-numread = 1
-separator = ""
 optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[cdtsorb]
+alias = "冷凝Sorb温度"
+cmdheader = ""
+datatype = "Float64"
+U = "K"
 type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [cdpidI]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "冷凝PID-I"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[sensor3temp]
 cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "道道3温度"
-U = "K"
+datatype = "Float64"
+U = ""
+type = "set"
 timeoutr = 3.0
-numread = 1
-separator = ""
 optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[pidI]
+alias = "PID-I"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sensor1temp]
+alias = "道道1温度"
+cmdheader = ""
+datatype = "Float64"
+U = "K"
 type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[cdstep1starttime]
+alias = "冷凝阶段1开始时间"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [pidD]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "PID-D"
+cmdheader = ""
+datatype = "Float64"
 U = ""
+type = "set"
 timeoutr = 3.0
-numread = 1
-separator = ""
 optvalues = []
-type = "set"
-
-[remote]
-cmdheader = ""
-optkeys = ["Local Locked", "Remote Locked", "Local Unlocked", "Remote Unlocked"]
-help = ""
-timeoutw = 3
-alias = "远程"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["0", "1", "2", "3"]
-type = "set"
-
-[pidP]
-cmdheader = ""
 optkeys = []
-help = ""
-timeoutw = 3
-alias = "PID-P"
-U = ""
-timeoutr = 3.0
 numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[cddelay3]
-cmdheader = ""
-optkeys = []
 help = ""
-timeoutw = 3
-alias = "冷凝阶段3延时"
-U = "s"
-timeoutr = 3.0
-numread = 1
+timeoutw = 3.0
 separator = ""
-optvalues = []
-type = "set"
-
-[cdstep3starttime]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "冷凝阶段3开始时间"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[cdpidD]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "冷凝PID-D"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[settemp]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "温度设置"
-U = "K"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[cdstate]
-cmdheader = ""
-optkeys = ["Condense", "Condensing"]
-help = ""
-timeoutw = 3
-alias = "冷凝状态"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["0", "1"]
-type = "set"
-
-[cdstep1heater]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "冷凝阶段1加热器"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
-
-[sensor2temp]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "道道2温度"
-U = "K"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
-[cdNVcondense]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "冷凝针阀2"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "set"
 
 [setheaterctl]
-cmdheader = ""
-optkeys = ["Manual", "Auto"]
-help = ""
-timeoutw = 3
 alias = "加热器控制"
+cmdheader = ""
+datatype = "Float64"
 U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["0", "1"]
 type = "set"
+timeoutr = 3.0
+optvalues = ["0", "1"]
+optkeys = ["Manual", "Auto"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[heaterchannel]
+alias = "加热器通道"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["1", "2", "3"]
+optkeys = ["1", "2", "3"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[cdstep4starttime]
+alias = "冷凝阶段4开始时间"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[gasflow]
+alias = "针阀流量"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sensor2temp]
+alias = "道道2温度"
+cmdheader = ""
+datatype = "Float64"
+U = "K"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[cdpidD]
+alias = "冷凝PID-D"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[cdstep2starttime]
+alias = "冷凝阶段2开始时间"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[cddelay2]
+alias = "冷凝阶段2延时"
+cmdheader = ""
+datatype = "Float64"
+U = "s"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[cdstep3starttime]
+alias = "冷凝阶段3开始时间"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[settemp]
+alias = "温度设置"
+cmdheader = ""
+datatype = "Float64"
+U = "K"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[cdstate]
+alias = "冷凝状态"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["0", "1"]
+optkeys = ["Condense", "Condensing"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [conf]
 idn = "ITC503"
 output_labels = []
+cmdtype = ""
 icon = ""
 input_labels = []
-cmdtype = ""
 
-[pidI]
+[remote]
+alias = "远程"
 cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "PID-I"
+datatype = "Float64"
 U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "set"
+timeoutr = 3.0
+optvalues = ["0", "1", "2", "3"]
+optkeys = ["Local Locked", "Remote Locked", "Local Unlocked", "Remote Unlocked"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[heaterpct]
+alias = "加热器百分比"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[cdNVcondense]
+alias = "冷凝针阀2"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[cdtsample]
+alias = "冷凝样品腔温度"
+cmdheader = ""
+datatype = "Float64"
+U = "K"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[cddelay3]
+alias = "冷凝阶段3延时"
+cmdheader = ""
+datatype = "Float64"
+U = "s"
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[cdstep1heater]
+alias = "冷凝阶段1加热器"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[pidP]
+alias = "PID-P"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[cdNVcooldown]
+alias = "冷凝针阀3"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[setgasflowctl]
+alias = "流量控制"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["0", "1"]
+optkeys = ["Manual", "Auto"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[cdNVnormal]
+alias = "冷凝针阀1"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[sensor3temp]
+alias = "道道3温度"
+cmdheader = ""
+datatype = "Float64"
+U = "K"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""

@@ -1,19 +1,20 @@
-[sourcefunc]
-cmdheader = "smu.source.func"
-optkeys = ["CURR", "VOLT"]
-help = ""
-timeoutw = 3
-alias = "输出模式"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["smu.FUNC_DC_CURRENT", "smu.FUNC_DC_VOLTAGE"]
-type = "set"
-
 [conf]
 idn = "MODEL 2450"
 output_labels = []
+cmdtype = "tsp"
 icon = ""
 input_labels = []
-cmdtype = "tsp"
+
+[sourcefunc]
+alias = "输出模式"
+cmdheader = "smu.source.func"
+datatype = "Float64"
+U = ""
+type = "set"
+timeoutr = 3.0
+optvalues = ["smu.FUNC_DC_CURRENT", "smu.FUNC_DC_VOLTAGE"]
+optkeys = ["CURR", "VOLT"]
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""

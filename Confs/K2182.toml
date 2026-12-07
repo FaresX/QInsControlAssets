@@ -1,19 +1,20 @@
 [fetchdata]
+alias = "读数据"
 cmdheader = ":FETCh?"
+datatype = "Float64"
+U = ""
+type = "read"
+timeoutr = 3.0
+optvalues = []
 optkeys = []
+numread = 1
 help = ""
 timeoutw = 3.0
-alias = "读数据"
-U = ""
-timeoutr = 3.0
-numread = 1
 separator = ""
-optvalues = []
-type = "read"
 
 [conf]
 idn = "MODEL 2182"
 output_labels = []
+cmdtype = "scpi"
 icon = ""
 input_labels = ["CH1 +", "CH1 -", "CH2 +", "CH2 -"]
-cmdtype = "scpi"

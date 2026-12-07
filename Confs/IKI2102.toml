@@ -1,214 +1,230 @@
+[channel7]
+alias = "通道8"
+cmdheader = ""
+datatype = "Float64"
+U = "V"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
 [channel0]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "通道1"
-U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "sweep"
-
-[channelD]
 cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "通道14"
+datatype = "Float64"
 U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "sweep"
-
-[channelC]
-cmdheader = ""
+timeoutr = 3.0
+optvalues = []
 optkeys = []
-help = ""
-timeoutw = 3
-alias = "通道13"
-U = "V"
-timeoutr = 3.0
 numread = 1
-separator = ""
-optvalues = []
-type = "sweep"
-
-[channel6]
-cmdheader = ""
-optkeys = []
 help = ""
-timeoutw = 3
-alias = "通道7"
-U = "V"
-timeoutr = 3.0
-numread = 1
+timeoutw = 3.0
 separator = ""
-optvalues = []
-type = "sweep"
-
-[channel8]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "通道9"
-U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "sweep"
-
-[channel1]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "通道2"
-U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "sweep"
-
-[channelE]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "通道15"
-U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "sweep"
 
 [channel2]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "通道3"
-U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "sweep"
-
-[channel5]
 cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "通道6"
+datatype = "Float64"
 U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
-[channelF]
+[channelD]
+alias = "通道14"
 cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "通道16"
+datatype = "Float64"
 U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
-[channel7]
+[channel6]
+alias = "通道7"
 cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "通道8"
+datatype = "Float64"
 U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
-[channel3]
+[channel1]
+alias = "通道2"
 cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "通道4"
+datatype = "Float64"
 U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "sweep"
-
-[channelA]
-cmdheader = ""
+timeoutr = 3.0
+optvalues = []
 optkeys = []
-help = ""
-timeoutw = 3
-alias = "通道11"
-U = "V"
-timeoutr = 3.0
 numread = 1
+help = ""
+timeoutw = 3.0
 separator = ""
-optvalues = []
-type = "sweep"
 
 [channel9]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "通道10"
-U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "sweep"
-
-[channelB]
 cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "通道12"
+datatype = "Float64"
 U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [channel4]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "通道5"
+cmdheader = ""
+datatype = "Float64"
 U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[channel3]
+alias = "通道4"
+cmdheader = ""
+datatype = "Float64"
+U = "V"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[channel8]
+alias = "通道9"
+cmdheader = ""
+datatype = "Float64"
+U = "V"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[channel5]
+alias = "通道6"
+cmdheader = ""
+datatype = "Float64"
+U = "V"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[channelA]
+alias = "通道11"
+cmdheader = ""
+datatype = "Float64"
+U = "V"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [conf]
 idn = "IKI2102"
 output_labels = []
+cmdtype = "scpi"
 icon = ""
 input_labels = []
-cmdtype = "scpi"
+
+[channelE]
+alias = "通道15"
+cmdheader = ""
+datatype = "Float64"
+U = "V"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[channelB]
+alias = "通道12"
+cmdheader = ""
+datatype = "Float64"
+U = "V"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[channelF]
+alias = "通道16"
+cmdheader = ""
+datatype = "Float64"
+U = "V"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
+
+[channelC]
+alias = "通道13"
+cmdheader = ""
+datatype = "Float64"
+U = "V"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""

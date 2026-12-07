@@ -1,32 +1,34 @@
-[inputA]
-cmdheader = "KRDG? A"
-optkeys = []
-help = ""
-timeoutw = 3
-alias = "A通道温度"
-U = "K"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
 [inputB]
-cmdheader = "KRDG? B"
-optkeys = []
-help = ""
-timeoutw = 3
 alias = "B通道温度"
+cmdheader = "KRDG? B"
+datatype = "Float64"
 U = "K"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
 type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""
 
 [conf]
 idn = "MODEL336;MODEL350"
 output_labels = []
+cmdtype = "scpi"
 icon = ""
 input_labels = []
-cmdtype = "scpi"
+
+[inputA]
+alias = "A通道温度"
+cmdheader = "KRDG? A"
+datatype = "Float64"
+U = "K"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = ""
+timeoutw = 3.0
+separator = ""

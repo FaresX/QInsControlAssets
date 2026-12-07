@@ -1,19 +1,20 @@
-[querydata]
-cmdheader = ""
-optkeys = []
-help = ""
-timeoutw = 3.0
-alias = "读数据"
-U = ""
-timeoutr = 3.0
-numread = 3
-separator = ","
-optvalues = []
-type = "read"
-
 [conf]
 idn = "AH2500A"
 output_labels = []
+cmdtype = "scpi"
 icon = ""
 input_labels = []
-cmdtype = "scpi"
+
+[querydata]
+alias = "读数据"
+cmdheader = ""
+datatype = "Float64"
+U = ""
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 3
+help = ""
+timeoutw = 3.0
+separator = ","

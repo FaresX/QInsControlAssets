@@ -1,188 +1,202 @@
-[Date]
-cmdheader = ""
-optkeys = []
-help = "Return a Date corresponding to the user's system time including the system timezone locale."
-timeoutw = 3
-alias = "日期"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
-
 [YearMonthDayHMSM]
-cmdheader = ""
-optkeys = []
-help = "Return a DateTime corresponding to the user's system time including the system timezone locale."
-timeoutw = 3
 alias = "年月日时分秒毫秒"
-U = ""
-timeoutr = 3.0
-numread = 7
-separator = ","
-optvalues = []
-type = "read"
-
-[Vac]
 cmdheader = ""
-optkeys = []
-help = "仅作为测试"
-timeoutw = 3
-alias = "JJ Vac"
-U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
+U = ""
+datatype = "Int64"
 type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 7
+help = "Return a DateTime corresponding to the user's system time including the system timezone locale."
+timeoutw = 3.0
+separator = ","
 
 [B]
-cmdheader = ""
-optkeys = []
-help = "仅作为测试"
-timeoutw = 3
 alias = "JJ B"
+cmdheader = ""
 U = "T"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
+datatype = "Float64"
 type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = "仅作为测试"
+timeoutw = 3.0
+separator = ""
 
 [Time]
-cmdheader = ""
-optkeys = []
-help = "Return a Time corresponding to the user's system time including the system timezone locale."
-timeoutw = 3
 alias = "时间"
+cmdheader = ""
 U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
+datatype = "String"
 type = "read"
-
-[HourMinuteSecond]
-cmdheader = ""
-optkeys = []
-help = "Return a DateTime corresponding to the user's system time including the system timezone locale."
-timeoutw = 3
-alias = "时分秒"
-U = ""
 timeoutr = 3.0
-numread = 3
-separator = ":"
 optvalues = []
-type = "read"
-
-[SystemTime]
-cmdheader = ""
 optkeys = []
-help = "Get the system time in seconds since the epoch, with fairly high (typically, microsecond) resolution."
-timeoutw = 3
-alias = "系统时间"
-U = "s"
-timeoutr = 3.0
 numread = 1
+help = "Return a Time corresponding to the user's system time including the system timezone locale."
+timeoutw = 3.0
 separator = ""
-optvalues = []
-type = "read"
-
-[power]
-cmdheader = ""
-optkeys = ["ON", "OFF"]
-help = "仅作为设置测试"
-timeoutw = 3
-alias = "Power"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["1", "0"]
-type = "set"
-
-[Iac]
-cmdheader = ""
-optkeys = []
-help = "仅作为测试"
-timeoutw = 3
-alias = "JJ Iac"
-U = "A"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "sweep"
-
-[DateTime]
-cmdheader = ""
-optkeys = []
-help = "Return a DateTime corresponding to the user's system time including the system timezone locale."
-timeoutw = 3
-alias = "日期和时间"
-U = ""
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = []
-type = "read"
 
 [Vacrange]
-cmdheader = ""
-optkeys = ["1V", "1mV", "1μV"]
-help = "仅作为测试"
-timeoutw = 3
 alias = "JJ Vac Range"
+cmdheader = ""
 U = "V"
-timeoutr = 3.0
-numread = 1
-separator = ""
-optvalues = ["1", "1e-3", "1e-6"]
+datatype = "Float64"
 type = "set"
+timeoutr = 3.0
+optvalues = ["1", "1e-3", "1e-6"]
+optkeys = ["1V", "1mV", "1μV"]
+numread = 1
+help = "仅作为测试"
+timeoutw = 3.0
+separator = ""
 
 [VacCtrl]
-cmdheader = ""
-optkeys = []
-help = "仅作为测试"
-timeoutw = 3
 alias = "JJ Vac Ctrl"
+cmdheader = ""
 U = "V"
-timeoutr = 3.0
-numread = 4
-separator = ","
-optvalues = []
+datatype = "Float64"
 type = "read"
-
-[I]
-cmdheader = ""
-optkeys = []
-help = "仅作为测试"
-timeoutw = 3
-alias = "JJ I"
-U = "A"
 timeoutr = 3.0
-numread = 1
-separator = ""
 optvalues = []
-type = "sweep"
-
-[Ierr]
-cmdheader = ""
 optkeys = []
+numread = 4
 help = "仅作为测试"
-timeoutw = 3
-alias = "JJ I error"
-U = "A"
+timeoutw = 3.0
+separator = ","
+
+[HourMinuteSecond]
+alias = "时分秒"
+cmdheader = ""
+U = ""
+datatype = "Int64"
+type = "read"
 timeoutr = 3.0
-numread = 1
-separator = ""
 optvalues = []
-type = "sweep"
+optkeys = []
+numread = 3
+help = "Return a DateTime corresponding to the user's system time including the system timezone locale."
+timeoutw = 3.0
+separator = ":"
 
 [conf]
 idn = "VirtualInstr"
 output_labels = []
+cmdtype = ""
 icon = ""
 input_labels = []
-cmdtype = ""
+
+[Ierr]
+alias = "JJ I error"
+cmdheader = ""
+U = "A"
+datatype = "Float64"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = "仅作为测试"
+timeoutw = 3.0
+separator = ""
+
+[power]
+alias = "Power"
+cmdheader = ""
+U = ""
+datatype = "Int64"
+type = "set"
+timeoutr = 3.0
+optvalues = ["1", "0"]
+optkeys = ["ON", "OFF"]
+numread = 1
+help = "仅作为设置测试"
+timeoutw = 3.0
+separator = ""
+
+[Iac]
+alias = "JJ Iac"
+cmdheader = ""
+U = "A"
+datatype = "Float64"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = "仅作为测试"
+timeoutw = 3.0
+separator = ""
+
+[Vac]
+alias = "JJ Vac"
+cmdheader = ""
+U = "V"
+datatype = "Float64"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = "仅作为测试"
+timeoutw = 3.0
+separator = ""
+
+[SystemTime]
+alias = "系统时间"
+cmdheader = ""
+U = "s"
+datatype = "Float64"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = "Get the system time in seconds since the epoch, with fairly high (typically, microsecond) resolution."
+timeoutw = 3.0
+separator = ""
+
+[Date]
+alias = "日期"
+cmdheader = ""
+U = ""
+datatype = "String"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = "Return a Date corresponding to the user's system time including the system timezone locale."
+timeoutw = 3.0
+separator = ""
+
+[I]
+alias = "JJ I"
+cmdheader = ""
+U = "A"
+datatype = "Float64"
+type = "sweep"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = "仅作为测试"
+timeoutw = 3.0
+separator = ""
+
+[DateTime]
+alias = "日期和时间"
+cmdheader = ""
+U = ""
+datatype = "String"
+type = "read"
+timeoutr = 3.0
+optvalues = []
+optkeys = []
+numread = 1
+help = "Return a DateTime corresponding to the user's system time including the system timezone locale."
+timeoutw = 3.0
+separator = ""
