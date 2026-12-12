@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QInsControl · Web Dashboard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="uplot.min.css">
+<style>
+  :root {
+    --bg: #0e1319;
+    --panel: #141b25;
+    --panel2: #10161f;
+    --border: rgba(255, 255, 255, .09);
+    --border-soft: rgba(255, 255, 255, .05);
+    --text: #dfe6ee;
+    --muted: #8b95a5;
+    --accent: #2975f5;
+    --accent2: #0f9efa;
+    --green: #3ddc55;
+    --red: #ff5b5b;
+    --cyan: #00daff;
+    --amber: #ffb020;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    color: var(--text);
+    font: 14px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(1100px 700px at 75% -10%, #17223100 0%, transparent 60%),
+      radial-gradient(900px 600px at 80% -20%, rgba(41, 117, 245, .14) 0%, transparent 55%),
+      var(--bg);
+  }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .12); border-radius: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  /* ===== 顶栏 ===== */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: 20px;
+    height: 54px; padding: 0 18px;
+    background: rgba(14, 19, 25, .82);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .topbar::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: grid; place-items: center;
+    font-weight: 700; color: #fff; font-size: 15px;
+    box-shadow: 0 2px 10px rgba(41, 117, 245, .35);
+  }
+  .brand-name { font-weight: 650; font-size: 15px; letter-spacing: .01em; }
+  .brand-sub { font-size: 10.5px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+  .tabs { display: flex; gap: 4px; }
+  .tab {
+    border: none; background: transparent; color: var(--muted);
+    font: inherit; font-size: 13.5px; padding: 8px 16px; border-radius: 9px; cursor: pointer;
+  }
+  .tab:hover { background: rgba(255, 255, 255, .05); color: var(--text); }
+  .tab.active {
+    color: #fff;
+    background: linear-gradient(135deg, rgba(41, 117, 245, .28), rgba(15, 158, 250, .12));
+    box-shadow: inset 0 0 0 1px rgba(41, 117, 245, .5);
+  }
+  .topbar-right { margin-left: auto; display: flex; gap: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12px; color: #b9c2cf;
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 4px 11px; background: rgba(255, 255, 255, .03);
+  }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .pill .dot.green { background: var(--green); box-shadow: 0 0 6px var(--green); }
+  .pill.mock { color: #ffd58a; border-color: rgba(255, 176, 32, .35); background: rgba(255, 176, 32, .08); }
+  .pill.mock .dot { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+
+  /* ===== 布局 ===== */
+  main { max-width: 1560px; margin: 0 auto; padding: 16px 20px 40px; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .panel {
+    background: linear-gradient(180deg, rgba(22, 30, 41, .9), rgba(17, 24, 33, .9));
+    border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 15px;
+  }
+  .panel h3 {
+    margin: 0 0 10px; font-size: 13px; font-weight: 600; color: #c9d3df;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel h3::before {
+    content: ""; width: 3.5px; height: 14px; border-radius: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+  }
+  .panel-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hint { font-size: 11.5px; color: var(--muted); }
+
+  /* ===== 状态卡 ===== */
+  .statcards {
+    display: grid; gap: 12px; margin-bottom: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  }
+  .card {
+    background: linear-gradient(180deg, #161e29, #121924);
+    border: 1px solid var(--border); border-radius: 13px; padding: 12px 15px;
+    min-width: 0;
+  }
+  .card .lbl { font-size: 11.5px; color: var(--muted); margin-bottom: 5px; letter-spacing: .05em; }
+  .card .val {
+    font-size: 19px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+  }
+  .card .sub { font-size: 11px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
+  .badge { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600; }
+  .badge.run { color: var(--green); background: rgba(61, 220, 85, .1); box-shadow: inset 0 0 0 1px rgba(61, 220, 85, .35); }
+  .badge.pause { color: var(--cyan); background: rgba(0, 218, 255, .1); box-shadow: inset 0 0 0 1px rgba(0, 218, 255, .35); }
+  .badge.err { color: var(--red); background: rgba(255, 91, 91, .1); box-shadow: inset 0 0 0 1px rgba(255, 91, 91, .35); }
+  .badge.idle { color: var(--muted); background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px var(--border); }
+
+  /* ===== Live ===== */
+  .live-grid { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 14px; align-items: start; }
+  .side-col { display: grid; gap: 14px; }
+  .chart-card { margin-bottom: 14px; }
+  .chart-card:last-child { margin-bottom: 0; }
+  .chart-head { display: flex; align-items: center; gap: 12px; }
+  .chart-title { font-size: 13.5px; font-weight: 600; color: #d5dde7; }
+  .chart-title .unit { color: var(--muted); font-weight: 500; font-size: 12px; margin-left: 3px; }
+  .chart-val { margin-left: auto; font-family: var(--mono); font-size: 15px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+  .chart-pts { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+  .chart-box { position: relative; height: 225px; margin-top: 10px; min-width: 0; }
+  .chart-box.tall { height: 456px; }
+  .icon-btn {
+    border: 1px solid var(--border); background: rgba(255, 255, 255, .05); color: #c9d3df;
+    border-radius: 8px; width: 30px; height: 30px; font-size: 12px; cursor: pointer; line-height: 1;
+  }
+  .icon-btn:hover { background: rgba(255, 255, 255, .1); }
+  .icon-btn.on { color: var(--amber); border-color: rgba(255, 176, 32, .4); }
+  .icon-btn.dim { opacity: .45; }
+  .icon-btn.danger:hover { color: var(--red); border-color: rgba(255, 91, 91, .4); }
+
+  .prow { margin-bottom: 13px; }
+  .prow:last-child { margin-bottom: 2px; }
+  .ptop { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; margin-bottom: 6px; }
+  .pname { color: #c9d3df; }
+  .pcount { color: var(--muted); font-family: var(--mono); font-size: 11.5px; }
+  .pbar { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+  .pfill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    box-shadow: 0 0 8px rgba(15, 158, 250, .45);
+    transition: width .4s ease;
+  }
+
+  table.instr-table, table.stats-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .instr-table th, .stats-table th {
+    text-align: left; color: var(--muted); font-weight: 500; font-size: 11.5px;
+    padding: 5px 8px; border-bottom: 1px solid var(--border);
+  }
+  .instr-table td, .stats-table td { padding: 7px 8px; border-bottom: 1px solid var(--border-soft); }
+  .instr-table tr:last-child td, .stats-table tr:last-child td { border-bottom: none; }
+  .instr-table .addr { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+  .instr-table .valcell { text-align: right; font-family: var(--mono); color: #fff; font-variant-numeric: tabular-nums; }
+  .instr-table th.rt { text-align: right; }
+  @keyframes valflash { 0% { background: rgba(61, 220, 85, .16); } 100% { background: transparent; } }
+  .instr-table tr.flash .valcell { animation: valflash .5s ease-out; }
+
+  /* ===== Browse ===== */
+  .browse-grid { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .crumb { font-size: 12px; color: var(--muted); margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .crumb-item { cursor: pointer; padding: 1px 4px; border-radius: 5px; }
+  .crumb-item:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
+  .crumb-item.here { color: #c9d3df; cursor: default; background: rgba(255, 255, 255, .05); }
+  .crumb-sep { opacity: .5; }
+  .filetree { display: grid; gap: 2px; grid-template-columns: minmax(0, 1fr); }
+  .frow {
+    display: flex; align-items: center; gap: 9px;
+    padding: 7px 10px; border-radius: 9px; cursor: pointer; font-size: 13px;
+  }
+  .frow:hover { background: rgba(255, 255, 255, .05); }
+  .frow.sel { background: rgba(41, 117, 245, .16); box-shadow: inset 0 0 0 1px rgba(41, 117, 245, .35); }
+  .frow.iscache .fname { color: var(--muted); font-style: italic; }
+  .fname { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .fmeta { font-size: 11px; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+  .vbadge { font-size: 10.5px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .vbadge.ok { color: var(--green); background: rgba(61, 220, 85, .1); box-shadow: inset 0 0 0 1px rgba(61, 220, 85, .3); }
+  .vbadge.bad { color: #ff8b8b; background: rgba(255, 91, 91, .08); box-shadow: inset 0 0 0 1px rgba(255, 91, 91, .3); }
+  .vbadge.cache { color: var(--muted); background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px var(--border); }
+  .vbadge.unk { color: #9aa8b8; background: rgba(154, 168, 184, .08); box-shadow: inset 0 0 0 1px rgba(154, 168, 184, .3); }
+  .ds-title { font-size: 14.5px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .ds-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  details.explog { margin-top: 10px; border: 1px solid var(--border-soft); border-radius: 9px; background: rgba(0, 0, 0, .18); }
+  details.explog summary { cursor: pointer; font-size: 12px; color: var(--muted); padding: 7px 11px; user-select: none; }
+  details.explog summary:hover { color: var(--text); }
+  details.explog pre {
+    margin: 0; padding: 4px 13px 11px; font-family: var(--mono); font-size: 12px;
+    color: #b9c2cf; white-space: pre-wrap; line-height: 1.6;
+  }
+  .col-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12px; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border); background: rgba(255, 255, 255, .03); color: #b9c2cf;
+    user-select: none;
+  }
+  .chip:hover { border-color: rgba(255, 255, 255, .2); }
+  .chip.on { color: #fff; border-color: rgba(41, 117, 245, .55); background: rgba(41, 117, 245, .13); }
+  .chip.isx { cursor: default; opacity: .75; }
+  .chip .sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .chip .cu { color: var(--muted); }
+  .chip .cn { color: var(--muted); font-family: var(--mono); font-size: 10.5px; }
+
+  /* ===== 热图与切线 ===== */
+  .map-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sel.mini { padding: 3px 8px; font-size: 11.5px; }
+  .chk { font-size: 11.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+  .chk input { accent-color: var(--accent); }
+  .seg {
+    font-size: 11.5px; padding: 3px 11px; border: 1px solid var(--border);
+    border-radius: 999px; color: var(--muted); cursor: pointer; user-select: none;
+  }
+  .seg:hover { color: var(--text); }
+  .seg.on { color: #fff; border-color: rgba(41, 117, 245, .55); background: rgba(41, 117, 245, .13); }
+  .chart-box.map { height: 320px; }
+  .hmap-tip {
+    position: absolute; pointer-events: none; z-index: 5;
+    background: rgba(23, 32, 45, .95); border: 1px solid var(--border); border-radius: 7px;
+    padding: 4px 9px; font-size: 11.5px; font-family: var(--mono); color: var(--text); white-space: nowrap;
+  }
+  .hmap-x { position: absolute; width: 1px; background: rgba(255, 255, 255, .55); pointer-events: none; z-index: 2; }
+  .hmap-y { position: absolute; height: 1px; background: rgba(255, 255, 255, .55); pointer-events: none; z-index: 2; }
+  .cuts-sec { margin-top: 14px; }
+  .cuts-head {
+    font-size: 12.5px; color: #c9d3df; font-weight: 600; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .btn.mini-btn { padding: 3px 10px; font-size: 11.5px; font-weight: 500; border-radius: 7px; }
+
+  /* ===== Analyze ===== */
+  .analyze-grid { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .src-row { display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: var(--muted); margin-bottom: 11px; }
+  .sel {
+    background: #0f151d; color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 9px; font: inherit; font-size: 12.5px; max-width: 100%;
+  }
+  .crow { border: 1px solid var(--border); border-radius: 11px; padding: 10px 11px; margin-bottom: 10px; background: rgba(255, 255, 255, .02); }
+  .crow-top { display: flex; align-items: center; gap: 8px; }
+  .cdot { width: 11px; height: 11px; border-radius: 4px; flex: none; }
+  .flex1 { flex: 1; }
+  .crow-param { display: flex; align-items: center; gap: 10px; margin-top: 9px; font-size: 12px; color: var(--muted); }
+  .crow-param input[type="range"] { flex: 1; accent-color: var(--accent); }
+  input.num {
+    width: 90px; background: #0f151d; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px; font: inherit; font-size: 12.5px;
+  }
+  .empty-hint { color: var(--muted); font-size: 13px; padding: 24px 0; text-align: center; }
+  .btn {
+    border: none; border-radius: 9px; padding: 8px 16px; font: inherit; font-size: 13px; font-weight: 600;
+    color: #fff; cursor: pointer;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+  }
+  .btn:hover { filter: brightness(1.12); }
+  .btn.ghost { background: rgba(255, 255, 255, .06); color: #c9d3df; border: 1px solid var(--border); }
+  .btn.wide { width: 100%; margin-top: 2px; }
+  .export-row { display: flex; gap: 9px; margin-top: 13px; }
+  .export-row .btn { flex: 1; }
+  #curve-stats { margin-top: 12px; overflow-x: auto; }
+  .stats-table td { font-family: var(--mono); font-size: 12px; color: #b9c2cf; }
+  .stats-table td:first-child { font-family: inherit; color: var(--text); }
+
+  /* ===== AI 对话 ===== */
+  .ai-wrap { max-width: 980px; margin: 0 auto; }
+  .ai-panel { display: flex; flex-direction: column; height: calc(100vh - 150px); min-height: 420px; }
+  .ai-head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); }
+  .ai-title { font-weight: 650; font-size: 14px; }
+  .ai-provider { font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+  .ai-messages { flex: 1; overflow-y: auto; padding: 14px 4px 6px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { max-width: 86%; padding: 9px 13px; border-radius: 13px; font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+  .msg.user { align-self: flex-end; background: linear-gradient(135deg, rgba(41, 117, 245, .32), rgba(15, 158, 250, .18)); box-shadow: inset 0 0 0 1px rgba(41, 117, 245, .45); border-bottom-right-radius: 4px; }
+  .msg.assistant { align-self: flex-start; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px var(--border); border-bottom-left-radius: 4px; }
+  .msg .role { display: block; font-size: 10.5px; color: var(--muted); margin-bottom: 4px; letter-spacing: .08em; }
+  /* markdown 渲染（AI 气泡） */
+  .msg .md > :first-child { margin-top: 0; }
+  .msg .md > :last-child { margin-bottom: 0; }
+  .msg .md h1, .msg .md h2, .msg .md h3, .msg .md h4 { margin: 12px 0 6px; line-height: 1.4; }
+  .msg .md h1 { font-size: 17px; } .msg .md h2 { font-size: 15.5px; } .msg .md h3 { font-size: 14px; }
+  .msg .md p { margin: 6px 0; }
+  .msg .md ul, .msg .md ol { margin: 6px 0; padding-left: 22px; }
+  .msg .md li { margin: 3px 0; }
+  .msg .md code {
+    font-family: var(--mono); font-size: 12px; background: rgba(255, 255, 255, .08);
+    border-radius: 5px; padding: 1.5px 6px;
+  }
+  .msg .md pre {
+    background: #0b1016; border: 1px solid var(--border-soft); border-radius: 9px;
+    padding: 10px 12px; overflow-x: auto; margin: 8px 0;
+  }
+  .msg .md pre code { background: none; padding: 0; font-size: 12px; line-height: 1.55; }
+  .msg .md table { border-collapse: collapse; margin: 8px 0; font-size: 12.5px; display: block; overflow-x: auto; max-width: 100%; }
+  .msg .md th, .msg .md td { border: 1px solid var(--border); padding: 5px 10px; text-align: left; }
+  .msg .md th { background: rgba(255, 255, 255, .05); font-weight: 600; }
+  .msg .md blockquote { margin: 6px 0; padding: 2px 12px; border-left: 3px solid var(--accent); color: var(--muted); }
+  .msg .md a { color: var(--cyan); }
+  .msg .md hr { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
+  .msg details.reasoning { margin: 0 0 6px; font-size: 12px; color: var(--muted); }
+  .msg details.reasoning summary { cursor: pointer; user-select: none; }
+  .msg details.reasoning div { white-space: pre-wrap; margin-top: 4px; padding-left: 10px; border-left: 2px solid var(--border); }
+  .msg.streaming::after { content: "▌"; animation: blink 1s steps(2) infinite; color: var(--accent2); }
+  @keyframes blink { 50% { opacity: 0; } }
+  .ai-toolsteps { display: flex; flex-direction: column; gap: 4px; padding: 4px 2px; }
+  .ai-toolstep { font-size: 11.5px; color: var(--muted); font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ai-toolstep b { color: var(--cyan); font-weight: 500; }
+  .ai-imgs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 2px 0; }
+  .ai-imgchip { display: inline-block; font-size: 11px; color: var(--muted); border: 1px solid var(--border-soft); border-radius: 6px; padding: 2px 7px; margin: 1px 0; user-select: none; }
+  .ai-empty { margin: auto; color: var(--muted); font-size: 13px; text-align: center; line-height: 2; }
+  .ai-composer { border-top: 1px solid var(--border-soft); padding-top: 10px; display: flex; gap: 10px; align-items: flex-end; }
+  .ai-input {
+    flex: 1; resize: none; background: #0f151d; color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px;
+    font: inherit; font-size: 13.5px; line-height: 1.5;
+  }
+  .ai-input:focus { outline: none; border-color: rgba(41, 117, 245, .55); }
+  .ai-actions { display: flex; align-items: center; gap: 9px; }
+  .ai-disabled { margin: auto; color: var(--amber); font-size: 13px; }
+
+  /* ===== uPlot 主题覆盖 ===== */
+  .u-legend { font-size: 11.5px; color: #aeb8c6; text-align: left; margin: 2px 0 0 12px; }
+  .u-legend .u-marker { border-radius: 3px; }
+  .u-legend .u-off { opacity: .35; }
+  .u-select { background: rgba(41, 117, 245, .12); }
+  .u-axis { color: #8b95a5; }
+
+  @media (max-width: 1100px) {
+    .live-grid, .browse-grid, .analyze-grid { grid-template-columns: 1fr; }
+    .topbar { gap: 10px; }
+    .brand-sub { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">Q</div>
+    <div>
+      <div class="brand-name">QInsControl</div>
+      <div class="brand-sub">Web Dashboard</div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-view="live">实时监控</button>
+    <button class="tab" data-view="browse">数据浏览</button>
+    <button class="tab" data-view="analyze">数据处理</button>
+    <button class="tab" data-view="ai">AI 助手</button>
+  </nav>
+  <div class="topbar-right">
+    <span class="pill mock" id="pill-mock"><span class="dot"></span>MOCK · 未接后端</span>
+    <span class="pill" id="pill-conn"><span class="dot green"></span>模拟连接 · 5 Hz</span>
+  </div>
+</header>
+
+<main>
+  <!-- 实时监控 -->
+  <section id="view-live" class="view active">
+    <div class="statcards" id="statcards"></div>
+    <div class="live-grid">
+      <div id="live-charts"></div>
+      <div class="side-col">
+        <div class="panel">
+          <h3>任务进度</h3>
+          <div id="progress-list"></div>
+        </div>
+        <div class="panel">
+          <h3>仪器读数</h3>
+          <table class="instr-table">
+            <thead><tr><th>仪器</th><th>地址</th><th>量</th><th class="rt">当前值</th></tr></thead>
+            <tbody id="instr-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据浏览 -->
+  <section id="view-browse" class="view">
+    <div class="browse-grid">
+      <div class="panel">
+        <h3>工作区</h3>
+        <div class="crumb" id="crumb"></div>
+        <div id="filetree" class="filetree"></div>
+      </div>
+      <div class="ds-col">
+        <div class="panel" id="dataset-head"></div>
+        <div class="panel" id="map-panel" style="display:none">
+          <div class="panel-head-row">
+            <h3>二维图 · <span id="map-zname"></span></h3>
+            <div class="map-tools" id="map-tools">
+              <select id="cmap-select" class="sel mini"></select>
+              <label class="chk"><input type="checkbox" id="map-smooth" checked>平滑</label>
+              <span class="seg" data-mode="none">无切线</span>
+              <span class="seg" data-mode="h">横向切线</span>
+              <span class="seg" data-mode="v">纵向切线</span>
+            </div>
+          </div>
+          <div id="cut-hint" class="hint" style="margin:-2px 0 10px">选择切线方向后在图上点击，提取 1D 曲线</div>
+          <div id="heatmap-box" class="chart-box tall"></div>
+          <div id="cuts-empty" class="empty-hint" style="padding:12px 0 2px">尚未提取切线：选择「横向/纵向切线」后在热图上点击</div>
+          <div id="cuts-h" class="cuts-sec" style="display:none">
+            <div class="cuts-head">横向切线 <span class="hint">(共享 X 轴)</span>
+              <button id="btn-cuts-csv" class="btn ghost mini-btn">导出切线 CSV</button>
+            </div>
+            <div id="cuts-h-chart" class="chart-box" style="height:190px;margin-top:6px"></div>
+          </div>
+          <div id="cuts-v" class="cuts-sec" style="display:none">
+            <div class="cuts-head">纵向切线 <span class="hint">(共享 Y 轴)</span></div>
+            <div id="cuts-v-chart" class="chart-box" style="height:190px;margin-top:6px"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head-row">
+            <h3>数据曲线</h3>
+            <div id="xsel"></div>
+          </div>
+          <div id="col-list" class="col-list"></div>
+          <div id="archive-chart" class="chart-box tall"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据处理 -->
+  <section id="view-analyze" class="view">
+    <div class="analyze-grid">
+      <div class="panel">
+        <h3>曲线管理</h3>
+        <div class="src-row">来源 <select id="src-select" class="sel" style="flex:1"></select></div>
+        <div class="src-row">横轴 <select id="xaxis-select" class="sel" style="flex:1"></select></div>
+        <div id="curve-list"></div>
+        <button id="add-curve" class="btn ghost wide">＋ 添加曲线</button>
+        <div class="export-row">
+          <button id="btn-export-csv" class="btn">导出 CSV</button>
+          <button id="btn-export-json" class="btn ghost">导出 JSON</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head-row">
+          <h3>处理视图</h3>
+          <span class="hint">框选缩放 · 双击复位 · 悬停读数</span>
+        </div>
+        <div id="analyze-chart" class="chart-box tall"></div>
+        <div id="curve-stats"></div>
+      </div>
+    </div>
+  </section>
+  <!-- AI 助手 -->
+  <section id="view-ai" class="view">
+    <div class="ai-wrap">
+      <div class="panel ai-panel">
+        <div class="ai-head">
+          <span class="ai-title">QInsControl AI</span>
+          <span class="ai-provider" id="ai-provider"></span>
+          <span class="flex1"></span>
+          <button id="ai-new" class="btn ghost mini-btn">新对话</button>
+        </div>
+        <div id="ai-messages" class="ai-messages"></div>
+        <div class="ai-composer">
+          <div style="flex:1; display:flex; flex-direction:column;">
+            <div id="ai-imgs" class="ai-imgs"></div>
+            <textarea id="ai-input" class="ai-input" rows="2"
+              placeholder="询问实验相关问题…（Enter 发送，Shift+Enter 换行，直接粘贴截图可发给 vision 模型）"></textarea>
+          </div>
+          <div class="ai-actions">
+            <label class="chk" title="Agent 模式允许 AI 调用写入类工具（与桌面端开关一致）">
+              <input type="checkbox" id="ai-agent">Agent</label>
+            <button id="ai-stop" class="btn ghost" style="display:none">■ 停止</button>
+            <button id="ai-send" class="btn">发送</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="uplot.iife.min.js"></script>
+<script src="heatmap.js"></script>
+<script src="marked.min.js"></script>
+<script src="purify.min.js"></script>
+<script src="mock.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
